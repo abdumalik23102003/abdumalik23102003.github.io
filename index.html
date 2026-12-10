@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdumalik Abdurahmonov — Laravel Backend Developer</title>
+    <meta name="description" content="Laravel backend dasturchi: Telegram botlar, Mini App'lar, Filament admin panellar va Gemini asosidagi AI funksiyalar.">
+    <meta name="author" content="Abdumalik Abdurahmonov">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abdumalik Abdurahmonov — Laravel Backend Developer">
+    <meta property="og:description" content="Telegram bots, Mini Apps, Filament admin panels and Gemini-powered AI features built with Laravel.">
+    <meta property="og:url" content="https://abdumalik23102003.github.io/">
+    <meta property="og:image" content="https://abdumalik23102003.github.io/assets/profile.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%230891b2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+
+    <!-- Set theme + language before paint to avoid a flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.dataset.theme = t;
+            } catch (e) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- Icon sprite (Lucide icons, ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9M12 12v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path class="icon-fill" fill-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.18 6.84 9.5.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86l-.01 2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+    <nav class="container nav" aria-label="Main">
+        <a href="#top" class="logo" aria-label="Abdumalik Abdurahmonov">
+            <span class="logo-mark">AA</span>
+            <span>Abdumalik</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#about" data-en="About">Men haqimda</a>
+            <a href="#projects" data-en="Projects">Loyihalar</a>
+            <a href="#skills" data-en="Skills">Ko'nikmalar</a>
+            <a href="#experience" data-en="Experience">Tajriba</a>
+            <a href="#contact" data-en="Contact">Aloqa</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="lang-btn" type="button" aria-label="Change language">EN</button>
+            <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">
+                <svg class="icon moon"><use href="#i-moon"/></svg>
+                <svg class="icon sun"><use href="#i-sun"/></svg>
+            </button>
+            <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="icon"><use href="#i-menu"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#about" data-en="About">Men haqimda</a>
+        <a href="#projects" data-en="Projects">Loyihalar</a>
+        <a href="#skills" data-en="Skills">Ko'nikmalar</a>
+        <a href="#experience" data-en="Experience">Tajriba</a>
+        <a href="#contact" data-en="Contact">Aloqa</a>
+    </div>
+</header>
+
+<main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <span class="badge reveal"><span class="pulse"></span><span data-en="Open to new projects">Yangi loyihalar uchun ochiqman</span></span>
+
+                    <h1 class="reveal" style="--d:.08s">Abdumalik<br><span class="gradient-text">Abdurahmonov</span></h1>
+
+                    <p class="typing reveal" style="--d:.16s">
+                        <span id="typing-prefix" data-en="I build ">Men quraman: </span><span class="typed" id="typed"></span><span class="caret"></span>
+                    </p>
+
+                    <p class="hero-text reveal" style="--d:.24s" data-en="Laravel backend developer. I build Telegram bots, Mini Apps, Filament admin panels and Gemini-powered AI features — from the database all the way to tests and Docker.">Laravel backend dasturchiman. Telegram botlar, Mini App'lar, Filament admin panellar va Gemini asosidagi AI funksiyalarni yarataman — ma'lumotlar bazasidan tortib testlar va Docker'gacha.</p>
+
+                    <div class="hero-actions reveal" style="--d:.32s">
+                        <a href="#projects" class="btn btn-primary"><span data-en="View projects">Loyihalarni ko'rish</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+                        <a href="#contact" class="btn btn-ghost" data-en="Get in touch">Bog'lanish</a>
+                        <div class="socials">
+                            <a href="https://github.com/abdumalik23102003" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+                            <a href="https://www.linkedin.com/in/abdumalikabdurahmonov" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="photo-wrap reveal" style="--d:.2s">
+                    <img src="assets/profile.jpg" alt="Abdumalik Abdurahmonov" width="900" height="1200">
+                    <span class="float-chip chip-a"><svg class="icon"><use href="#i-check"/></svg><span data-en="931+ tests">931+ test</span></span>
+                    <span class="float-chip chip-b"><svg class="icon"><use href="#i-code"/></svg>Laravel 13</span>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat reveal">
+                    <div class="stat-num gradient-text"><span data-count="931">0</span>+</div>
+                    <div class="stat-label" data-en="automated tests in a single project">bitta loyihadagi avtomatik testlar</div>
+                </div>
+                <div class="stat reveal" style="--d:.08s">
+                    <div class="stat-num gradient-text"><span data-count="223">0</span></div>
+                    <div class="stat-label" data-en="regions updated automatically every day">hudud, har kuni avtomatik yangilanadi</div>
+                </div>
+                <div class="stat reveal" style="--d:.16s">
+                    <div class="stat-num gradient-text"><span data-count="5">0</span></div>
+                    <div class="stat-label" data-en="user roles in one real-time system">rol bitta real vaqt tizimida</div>
+                </div>
+                <div class="stat reveal" style="--d:.24s">
+                    <div class="stat-num gradient-text"><span data-count="3">0</span></div>
+                    <div class="stat-label" data-en="languages: Uzbek, Russian, English">til: o'zbek, rus, ingliz</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TECH MARQUEE ============ -->
+    <div class="marquee" aria-label="Technologies">
+        <div class="marquee-track" id="marquee">
+            <span>PHP 8.3</span><span>Laravel 13</span><span>Filament 5</span><span>Laravel Reverb</span><span>Telegram Bot API</span><span>Nutgram</span><span>Google Gemini</span><span>Elasticsearch 8</span><span>MySQL</span><span>PostgreSQL</span><span>REST API</span><span>Sanctum</span><span>Pest</span><span>PHPUnit</span><span>Docker</span><span>GitHub Actions</span><span>Tailwind CSS</span><span>Alpine.js</span>
+        </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div>
+                <div class="section-head reveal">
+                    <span class="eyebrow mono" data-en="01 · About me">01 · Men haqimda</span>
+                    <h2 data-en="I build the whole thing, end to end">Butun jarayonni o'zim quraman</h2>
+                </div>
+                <div class="about-text reveal" style="--d:.1s">
+                    <p data-en-html="I'm a <strong>Laravel backend developer</strong>. I build Telegram bots and Mini Apps, Filament admin panels, and AI-powered features with Google Gemini.">Men <strong>Laravel backend dasturchiman</strong>. Telegram botlar va Mini App'lar, Filament admin panellar hamda sun'iy intellekt (Gemini) asosidagi funksiyalarni quraman.</p>
+                    <p data-en="In my projects I do the whole job myself: database, business logic, API, real-time updates, search, automated tests and Docker setup.">Loyihalarimda butun jarayonni o'zim qilaman: ma'lumotlar bazasi, biznes mantiq, API, real vaqtdagi yangilanishlar, qidiruv, avtomatik testlar va Docker sozlamalari.</p>
+                    <p data-en-html="Right now I work as a <strong>Junior Web Developer at sab games</strong> in Tashkent — writing code, reviewing my teammates' code, testing, and building API integrations between systems.">Hozir Toshkentdagi <strong>sab games</strong> kompaniyasida <strong>junior web developer</strong> sifatida ishlayman — kod yozaman, jamoadoshlarim kodini review qilaman, testlayman va tizimlar o'rtasida API integratsiyalarini quraman.</p>
+                </div>
+            </div>
+
+            <div class="flow">
+                <div class="flow-step reveal"><span class="num mono">01</span><svg class="icon"><use href="#i-database"/></svg><span data-en="Database design">Ma'lumotlar bazasi</span></div>
+                <div class="flow-step reveal" style="--d:.06s"><span class="num mono">02</span><svg class="icon"><use href="#i-server"/></svg><span data-en="Business logic">Biznes mantiq</span></div>
+                <div class="flow-step reveal" style="--d:.12s"><span class="num mono">03</span><svg class="icon"><use href="#i-key"/></svg><span data-en="API & authentication">API va autentifikatsiya</span></div>
+                <div class="flow-step reveal" style="--d:.18s"><span class="num mono">04</span><svg class="icon"><use href="#i-zap"/></svg><span data-en="Real-time & search">Real vaqt va qidiruv</span></div>
+                <div class="flow-step reveal" style="--d:.24s"><span class="num mono">05</span><svg class="icon"><use href="#i-check"/></svg><span data-en="Automated tests">Avtomatik testlar</span></div>
+                <div class="flow-step reveal" style="--d:.3s"><span class="num mono">06</span><svg class="icon"><use href="#i-box"/></svg><span data-en="Docker & deployment">Docker va deploy</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow mono" data-en="02 · Projects">02 · Loyihalar</span>
+                <h2 data-en="Things I've built">Men qurgan loyihalar</h2>
+                <p data-en="Every project: what the problem was, how I solved it, and what came out of it.">Har bir loyiha: muammo nima edi, qanday hal qildim va natija qanday bo'ldi.</p>
+            </div>
+
+            <div class="projects">
+
+                <!-- Magaziine -->
+                <article class="card project reveal">
+                    <div class="project-visual" style="--c1:#2563eb;--c2:#7c3aed">
+                        <svg class="icon big-icon"><use href="#i-truck"/></svg>
+                        <div class="project-metric">931<small data-en="automated tests">avtomatik test</small></div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-cat mono" data-en="Delivery & cash-desk platform">Yetkazib berish va kassa platformasi</span>
+                        <h3>Magaziine</h3>
+                        <p data-en="Order-to-cash delivery platform: Telegram Mini App orders, a live cash desk, courier flow and cash confirmation.">Buyurtmadan kassagacha: Telegram Mini App orqali buyurtma, jonli kassa, kuryer oqimi va naqd pulni tasdiqlash.</p>
+                        <div class="case">
+                            <div class="case-row"><b class="mono" data-en="PROBLEM">MUAMMO</b><span data-en="A shop with couriers needs every order tracked from the customer's phone to the money in the till — no phone calls, no paper notes, and each role sees only its own part.">Kuryerli do'konda har bir buyurtmani mijoz telefonidan kassadagi pulgacha kuzatish kerak — qo'ng'iroq va qog'ozsiz, har bir rol faqat o'z qismini ko'radi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="SOLUTION">YECHIM</b><span data-en="A Telegram Mini App for customers, Filament panels for admins, operators and partners, and a courier interface. Reverb pushes new orders to the cash desk instantly; every courier step is recorded until the cashier confirms the cash.">Mijozlar uchun Telegram Mini App, admin, operator va hamkorlar uchun Filament panellar, kuryer interfeysi. Reverb yangi buyurtmani kassaga darhol yetkazadi, kuryerning har bir qadami kassir pulni tasdiqlaguncha yozib boriladi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="RESULT">NATIJA</b><span data-en="The whole order-to-cash flow is covered by 931 tests. Ships in Uzbek, Russian and English, with a public demo mode that protects demo accounts.">Butun jarayon 931 ta test bilan qoplangan. Ilova o'zbek, rus va ingliz tillarida, demo akkauntlarni himoyalaydigan ochiq demo rejimi bor.</span></div>
+                        </div>
+                        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Filament 5</span><span class="chip">Reverb</span><span class="chip">Telegram Mini App</span><span class="chip">MySQL</span></div>
+                        <div class="project-links">
+                            <a class="btn btn-ghost" href="https://github.com/abdumalik23102003/magaziine" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span data-en="Source code">Kodni ko'rish</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Library Bot -->
+                <article class="card project reveal">
+                    <div class="project-visual" style="--c1:#0891b2;--c2:#2563eb">
+                        <svg class="icon big-icon"><use href="#i-bot"/></svg>
+                        <div class="project-metric">AI<small data-en="with a human in the loop">inson nazorati ostida</small></div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-cat mono" data-en="AI Telegram bot">AI Telegram bot</span>
+                        <h3>Library Bot</h3>
+                        <p data-en="A Telegram bot that grades handwritten homework with Google Gemini and sends unclear work back to the teacher.">Qo'lda yozilgan uyga vazifani Google Gemini yordamida tekshiradigan va noaniq ishlarni ustozga qaytaradigan Telegram bot.</p>
+                        <div class="case">
+                            <div class="case-row"><b class="mono" data-en="PROBLEM">MUAMMO</b><span data-en="Teachers spend hours checking photos of handwritten homework, and a fully automatic checker that guesses on blurry work would give wrong grades.">Ustozlar uyga vazifa rasmlarini tekshirishga soatlab vaqt sarflaydi, xira ishni taxmin qiladigan to'liq avtomat tekshiruv esa noto'g'ri baho qo'yadi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="SOLUTION">YECHIM</b><span data-en="A queued job sends each photo and the answer key to Gemini, which returns structured JSON: score, mistakes and confidence. Low-confidence work goes back to the teacher.">Navbatdagi job har bir rasm va javoblar kalitini Gemini'ga yuboradi, u ball, xatolar va ishonch darajasini JSON ko'rinishida qaytaradi. Ishonch past bo'lsa, ish ustozga qaytadi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="RESULT">NATIJA</b><span data-en="Clear submissions are graded automatically with explanations; the teacher only reviews the cases the AI flags as uncertain.">Aniq ishlar izoh bilan avtomatik baholanadi, ustoz faqat AI shubha qilgan holatlarni ko'rib chiqadi.</span></div>
+                        </div>
+                        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Nutgram</span><span class="chip">Gemini API</span><span class="chip">PostgreSQL</span><span class="chip">Queues</span></div>
+                        <div class="project-links">
+                            <a class="btn btn-ghost" href="https://github.com/abdumalik23102003/library-bot" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span data-en="Source code">Kodni ko'rish</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Classifieds Board -->
+                <article class="card project reveal">
+                    <div class="project-visual" style="--c1:#ea580c;--c2:#db2777">
+                        <svg class="icon big-icon"><use href="#i-tag"/></svg>
+                        <div class="project-metric">206<small data-en="Pest tests">Pest testi</small></div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-cat mono" data-en="Marketplace">Marketplace</span>
+                        <h3>Classifieds Board</h3>
+                        <p data-en="An OLX-style marketplace with Elasticsearch search, a moderation workflow, buyer–seller chat and a REST API.">OLX uslubidagi e'lonlar sayti: Elasticsearch qidiruvi, moderatsiya, xaridor va sotuvchi chati hamda REST API.</p>
+                        <div class="case">
+                            <div class="case-row"><b class="mono" data-en="PROBLEM">MUAMMO</b><span data-en="Buyers filter by text, price, region and category-specific fields like mileage or rooms — and search must never show rejected or closed adverts.">Xaridorlar matn, narx, hudud va kategoriyaga xos maydonlar (yurgan masofa, xonalar soni) bo'yicha qidiradi — qidiruvda rad etilgan yoki yopilgan e'lon chiqmasligi kerak.</span></div>
+                            <div class="case-row"><b class="mono" data-en="SOLUTION">YECHIM</b><span data-en="Model events trigger queued jobs that update Elasticsearch only after the transaction commits. Categories and regions are trees, so a parent category also finds its children. Policies protect the website and the API alike.">Model hodisalari job'larni ishga tushiradi va ular Elasticsearch'ni faqat tranzaksiya tugagach yangilaydi. Kategoriya va hududlar daraxt ko'rinishida — ota kategoriya ichkilarini ham topadi. Policy'lar sayt va API'ni bir xil himoya qiladi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="RESULT">NATIJA</b><span data-en="One codebase serves a Blade website and a REST API, with a full moderation workflow covered by 206 Pest tests.">Bitta kod bazasi Blade sayt va REST API'ga xizmat qiladi, to'liq moderatsiya oqimi 206 ta Pest testi bilan qoplangan.</span></div>
+                        </div>
+                        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Elasticsearch 8</span><span class="chip">Sanctum</span><span class="chip">Swagger</span><span class="chip">Pest</span></div>
+                        <div class="project-links">
+                            <a class="btn btn-ghost" href="https://github.com/abdumalik23102003/classifieds-board" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span data-en="Source code">Kodni ko'rish</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prayer Times -->
+                <article class="card project reveal">
+                    <div class="project-visual" style="--c1:#059669;--c2:#0891b2">
+                        <svg class="icon big-icon"><use href="#i-clock"/></svg>
+                        <div class="project-metric">223<small data-en="regions, updated daily">hudud, har kuni yangilanadi</small></div>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-cat mono" data-en="Static web app">Statik veb-ilova</span>
+                        <h3 data-en="Prayer Times">Namoz vaqtlari</h3>
+                        <p data-en="Prayer times for 223 regions of Uzbekistan in four languages, updated every day by GitHub Actions.">O'zbekistonning 223 hududi uchun namoz vaqtlari, 4 tilda. GitHub Actions har kuni avtomatik yangilaydi.</p>
+                        <div class="case">
+                            <div class="case-row"><b class="mono" data-en="PROBLEM">MUAMMO</b><span data-en="Prayer times change every day; updating 223 regions by hand isn't realistic, and running a server just for this is overkill.">Namoz vaqtlari har kuni o'zgaradi: 223 hududni qo'lda yangilab bo'lmaydi, buning uchun server ushlash esa ortiqcha xarajat.</span></div>
+                            <div class="case-row"><b class="mono" data-en="SOLUTION">YECHIM</b><span data-en="A scheduled GitHub Actions workflow refreshes the data daily and deploys the static site to GitHub Pages as a PWA.">GitHub Actions har kuni ma'lumotni yangilaydi va statik saytni PWA sifatida GitHub Pages'ga joylaydi.</span></div>
+                            <div class="case-row"><b class="mono" data-en="RESULT">NATIJA</b><span data-en="Serverless, free and always online — it updates itself with zero manual work.">Serversiz, bepul va doim ochiq sayt — hech qanday qo'l mehnatisiz o'zi yangilanadi.</span></div>
+                        </div>
+                        <div class="chips"><span class="chip">JavaScript</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span><span class="chip">PWA</span></div>
+                        <div class="project-links">
+                            <a class="btn btn-primary" href="https://abdumalik23102003.github.io/prayer-times/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"/></svg><span data-en="Open live">Jonli ochish</span></a>
+                            <a class="btn btn-ghost" href="https://github.com/abdumalik23102003/prayer-times" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span data-en="Source code">Kodni ko'rish</span></a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow mono" data-en="03 · Skills">03 · Ko'nikmalar</span>
+                <h2 data-en="Technologies I work with">Ishlatadigan texnologiyalarim</h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="card skill-card reveal">
+                    <h3><svg class="icon"><use href="#i-server"/></svg>Backend</h3>
+                    <div class="chips"><span class="chip">PHP 8.3+</span><span class="chip">Laravel 13</span><span class="chip">Eloquent ORM</span><span class="chip">Migrations</span><span class="chip">Seeders</span><span class="chip">Events &amp; Listeners</span><span class="chip">Queues &amp; Jobs</span><span class="chip">Task Scheduler</span><span class="chip">Policies &amp; Gates</span><span class="chip">Form Requests</span><span class="chip">Notifications</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.05s">
+                    <h3><svg class="icon"><use href="#i-key"/></svg><span data-en="API & auth">API va autentifikatsiya</span></h3>
+                    <div class="chips"><span class="chip">REST API</span><span class="chip">Laravel Sanctum</span><span class="chip">OpenAPI / Swagger</span><span class="chip">Laravel Socialite</span><span class="chip" data-en="SMS verification">SMS orqali tasdiqlash</span><span class="chip" data-en="Role-based access">Rollarga asoslangan ruxsatlar</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.1s">
+                    <h3><svg class="icon"><use href="#i-dashboard"/></svg><span data-en="Admin panels">Admin panellar</span></h3>
+                    <div class="chips"><span class="chip">Filament 5</span><span class="chip" data-en="Multi-panel (admin, operator, partner)">Ko'p panel (admin, operator, hamkor)</span><span class="chip" data-en="Per-role dashboards">Har rol uchun dashboard</span></div>
+                </div>
+                <div class="card skill-card reveal">
+                    <h3><svg class="icon"><use href="#i-zap"/></svg><span data-en="Real-time">Real vaqt</span></h3>
+                    <div class="chips"><span class="chip">Laravel Reverb</span><span class="chip">WebSockets</span><span class="chip">Broadcasting</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.05s">
+                    <h3><svg class="icon"><use href="#i-send"/></svg>Telegram</h3>
+                    <div class="chips"><span class="chip">Telegram Bot API</span><span class="chip">Nutgram</span><span class="chip">Telegram Mini Apps</span><span class="chip" data-en="Local Bot API server (Docker)">Local Bot API server (Docker)</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.1s">
+                    <h3><svg class="icon"><use href="#i-sparkles"/></svg><span data-en="Artificial intelligence">Sun'iy intellekt</span></h3>
+                    <div class="chips"><span class="chip">Google Gemini API</span><span class="chip" data-en="Image analysis">Rasm tahlili</span><span class="chip" data-en="Structured JSON output">Strukturalangan JSON javob</span></div>
+                </div>
+                <div class="card skill-card reveal">
+                    <h3><svg class="icon"><use href="#i-database"/></svg><span data-en="Databases & search">Ma'lumotlar bazasi va qidiruv</span></h3>
+                    <div class="chips"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">Elasticsearch 8</span><span class="chip" data-en="Tree structures">Daraxt tuzilmalar</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.05s">
+                    <h3><svg class="icon"><use href="#i-check"/></svg><span data-en="Testing & quality">Testlash va kod sifati</span></h3>
+                    <div class="chips"><span class="chip">PHPUnit</span><span class="chip">Pest</span><span class="chip" data-en="Feature tests (900+ in one project)">Feature testlar (bitta loyihada 900+)</span><span class="chip">Laravel Pint</span></div>
+                </div>
+                <div class="card skill-card reveal" style="--d:.1s">
+                    <h3><svg class="icon"><use href="#i-box"/></svg><span data-en="DevOps & tools">DevOps va vositalar</span></h3>
+                    <div class="chips"><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Laravel Sail</span><span class="chip">Nginx</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span></div>
+                </div>
+            </div>
+
+            <div class="card skill-card reveal" style="margin-top:18px">
+                <h3><svg class="icon"><use href="#i-palette"/></svg>Frontend</h3>
+                <div class="chips"><span class="chip">Blade</span><span class="chip">Tailwind CSS</span><span class="chip">Alpine.js</span><span class="chip">JavaScript</span><span class="chip">Vite</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TECHNIQUES ============ -->
+    <section class="section section-alt" id="techniques">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow mono" data-en="04 · Techniques">04 · Texnikalar</span>
+                <h2 data-en="Techniques I've used in real projects">Loyihalarimda ishlatgan texnikalarim</h2>
+                <p data-en="Not just a list of tools — here is how I actually put them to work.">Shunchaki vositalar ro'yxati emas — ularni qanday qo'llaganim.</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="card tech-card reveal">
+                    <div class="card-icon"><svg class="icon"><use href="#i-search"/></svg></div>
+                    <div>
+                        <h3 data-en="Event-driven search index">Hodisalarga asoslangan qidiruv indeksi</h3>
+                        <p data-en="When an advert changes, a queued job updates Elasticsearch — but only after the database transaction commits, so search never shows stale or cancelled data.">E'lon o'zgarganda navbatdagi job Elasticsearch'ni yangilaydi, lekin faqat bazadagi tranzaksiya muvaffaqiyatli tugagandan keyin. Shu sabab qidiruvda eskirgan yoki bekor qilingan ma'lumot chiqmaydi.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal" style="--d:.06s">
+                    <div class="card-icon"><svg class="icon"><use href="#i-zap"/></svg></div>
+                    <div>
+                        <h3 data-en="Real-time order flow">Real vaqtdagi buyurtma oqimi</h3>
+                        <p data-en="New orders reach the cash desk instantly via Reverb. Every courier step is recorded and tracked until the cashier confirms the cash.">Yangi buyurtma kassaga Reverb orqali darhol keladi. Kuryerning har bir qadami yozib boriladi va kassir pulni tasdiqlaguncha kuzatiladi.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal">
+                    <div class="card-icon"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+                    <div>
+                        <h3 data-en="Human-in-the-loop AI">Inson nazoratidagi sun'iy intellekt</h3>
+                        <p data-en="Gemini returns a score and a confidence level. If the answer is uncertain, the work isn't auto-accepted — it goes back to the teacher.">Gemini baho va ishonch darajasini qaytaradi. Javob noaniq bo'lsa, ish avtomatik qabul qilinmaydi va ustozga qaytariladi.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal" style="--d:.06s">
+                    <div class="card-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+                    <div>
+                        <h3 data-en="Policy-based protection">Policy orqali himoya</h3>
+                        <p data-en="Adverts, photos, orders and chats are protected by the same rules on both the website and the API.">E'lon, rasm, buyurtma va chatlar sayt va API'da bir xil qoidalar bilan himoyalangan.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal">
+                    <div class="card-icon"><svg class="icon"><use href="#i-fork"/></svg></div>
+                    <div>
+                        <h3 data-en="One codebase, two front doors">Bitta kod bazasi, ikki kirish</h3>
+                        <p data-en="The same business logic serves both the Blade website and the REST API for mobile apps.">Bir xil biznes mantiq ham Blade saytga, ham mobil ilovalar uchun REST API'ga xizmat qiladi.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal" style="--d:.06s">
+                    <div class="card-icon"><svg class="icon"><use href="#i-globe"/></svg></div>
+                    <div>
+                        <h3 data-en="Multilingual apps">Ko'p tilli ilovalar</h3>
+                        <p data-en="Interface and validation messages in Uzbek, Russian and English.">Interfeys va validatsiya xabarlari o'zbek, rus va ingliz tillarida.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal">
+                    <div class="card-icon"><svg class="icon"><use href="#i-lock"/></svg></div>
+                    <div>
+                        <h3 data-en="Safe demo mode">Xavfsiz demo rejim</h3>
+                        <p data-en="Guests can try the app, but can't change or delete the demo accounts.">Mehmonlar ilovani sinab ko'ra oladi, lekin demo akkauntlarni o'zgartira yoki o'chira olmaydi.</p>
+                    </div>
+                </div>
+                <div class="card tech-card reveal" style="--d:.06s">
+                    <div class="card-icon"><svg class="icon"><use href="#i-refresh"/></svg></div>
+                    <div>
+                        <h3 data-en="Self-updating data">Avtomatik yangilanadigan ma'lumotlar</h3>
+                        <p data-en="Every day GitHub Actions refreshes prayer times for 223 regions of Uzbekistan and deploys them to GitHub Pages.">GitHub Actions har kuni O'zbekistonning 223 ta hududi uchun namoz vaqtlarini yangilab, GitHub Pages'ga joylaydi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow mono" data-en="05 · Experience">05 · Tajriba</span>
+                <h2 data-en="Experience & education">Tajriba va ta'lim</h2>
+            </div>
+
+            <div class="timeline-grid">
+                <div class="timeline">
+                    <div class="card tl-item reveal">
+                        <span class="tl-date mono" data-en="Jul 2026 — present">2026-yil iyul — hozir</span>
+                        <h3>Junior Web Developer</h3>
+                        <div class="tl-place" data-en="sab games · Tashkent">sab games · Toshkent</div>
+                        <ul>
+                            <li data-en="Writing production code">Dasturiy kod yozish</li>
+                            <li data-en="Reviewing code written by other developers">Boshqa dasturchilar yozgan kodni review qilish</li>
+                            <li data-en="Testing code">Kodni testlash</li>
+                            <li data-en="Building and integrating APIs for data exchange between systems and apps">Tizimlar va ilovalar o'rtasida ma'lumot almashish uchun API ishlab chiqish va integratsiya qilish</li>
+                        </ul>
+                    </div>
+                    <div class="card tl-item reveal" style="--d:.08s">
+                        <span class="tl-date mono">2025</span>
+                        <h3 data-en="Higher education — Telecommunications">Oliy ma'lumot — Telekommunikatsiyalar</h3>
+                        <div class="tl-place" data-en="TUIT (Tashkent University of Information Technologies)">TATU (Toshkent axborot texnologiyalari universiteti)</div>
+                    </div>
+                </div>
+
+                <div class="side-stack">
+                    <div class="card reveal">
+                        <h3 data-en="Courses">Kurslar</h3>
+                        <ul class="mini-list">
+                            <li><span>PHP / Laravel</span><span>sab games</span></li>
+                            <li><span>Java</span><span>PDP Academy · 2023</span></li>
+                            <li><span>C++ Foundation</span><span>PDP Academy · 2022</span></li>
+                        </ul>
+                    </div>
+                    <div class="card reveal" style="--d:.08s">
+                        <h3 data-en="Languages">Tillar</h3>
+                        <div style="margin-top:14px">
+                            <div class="lang-item">
+                                <div><span data-en="Uzbek">O'zbek</span><span data-en="Native">Ona tili</span></div>
+                                <div class="lang-bar"><i style="--w:100%"></i></div>
+                            </div>
+                            <div class="lang-item">
+                                <div><span data-en="Russian">Rus</span><span>B1</span></div>
+                                <div class="lang-bar"><i style="--w:55%"></i></div>
+                            </div>
+                            <div class="lang-item">
+                                <div><span data-en="English">Ingliz</span><span>B1</span></div>
+                                <div class="lang-bar"><i style="--w:55%"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" style="padding-top:0">
+        <div class="container">
+            <div class="contact-box reveal">
+                <span class="eyebrow mono" data-en="06 · Contact">06 · Aloqa</span>
+                <h2 data-en="Let's build something together">Keling, birga ishlaymiz</h2>
+                <p data-en="A freelance project, a full-time role or just a question — write to me and I'll get back to you quickly.">Freelance loyiha, to'liq stavkadagi ish yoki shunchaki savol — yozing, tez javob beraman.</p>
+
+                <div class="contact-links">
+                    <a class="btn btn-primary" href="mailto:aaabdumalik23102003@gmail.com"><svg class="icon"><use href="#i-mail"/></svg><span data-en="Send an email">Email yozish</span></a>
+                    <button class="btn btn-ghost copy-btn" id="copy-btn" type="button" data-email="aaabdumalik23102003@gmail.com"><svg class="icon"><use href="#i-copy"/></svg><span data-en="Copy email">Emailni nusxalash</span></button>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdumalikabdurahmonov" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+                    <a class="btn btn-ghost" href="https://github.com/abdumalik23102003" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
+                </div>
+
+                <p style="margin-top:24px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px">
+                    <svg class="icon" style="width:16px;height:16px"><use href="#i-pin"/></svg>
+                    <span data-en="Tashkent, Uzbekistan · open to remote work">Toshkent, O'zbekiston · masofaviy ishlashga tayyorman</span>
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <span>&copy; <span id="year">2026</span> Abdumalik Abdurahmonov</span>
+        <span data-en="Plain HTML, CSS & JavaScript · Hosted on GitHub Pages">Oddiy HTML, CSS va JavaScript · GitHub Pages'da</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
