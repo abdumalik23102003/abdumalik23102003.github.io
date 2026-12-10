@@ -25,7 +25,7 @@
     /* ---------- Language (UZ default, EN from data-en / data-en-html) ---------- */
     var langBtn = document.getElementById('lang-btn');
     var roles = {
-        uz: ['Laravel backend', 'Telegram botlar', "Telegram Mini App'lar", 'Filament admin panellar', 'Gemini AI funksiyalar', 'REST API'],
+        uz: ['Laravel backend', 'Telegram bot', 'Telegram Mini App', 'Filament admin panel', 'Gemini AI funksiya', 'REST API'],
         en: ['Laravel backends', 'Telegram bots', 'Telegram Mini Apps', 'Filament admin panels', 'Gemini AI features', 'REST APIs']
     };
     var lang = read('lang') === 'en' ? 'en' : 'uz';
